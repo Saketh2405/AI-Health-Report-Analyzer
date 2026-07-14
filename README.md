@@ -1,19 +1,46 @@
 # AI Health Report Analyzer
 
-An AI-powered healthcare report analysis platform built using React, Spring Boot and MySQL. Users can upload medical reports in PDF format and receive AI-generated summaries, risk indicators and recommendations using Gemini AI.
+AI-powered health report analyzer built using Spring Boot, React, MySQL, PDFBox and Gemini API.
+
+## Features
+
+- User Registration & Login
+- PDF Upload
+- PDF Text Extraction
+- Health Report Analysis
+- Report History
+- MySQL Database Storage
+- REST APIs
+- React Frontend
 
 ## Tech Stack
 
+Frontend:
 - React
-- JavaScript
+- Axios
+- React Router
+
+Backend:
 - Spring Boot
+- Spring Data JPA
+- PDFBox
+
+Database:
 - MySQL
-- REST APIs
-- Gemini AI
-- Bootstrap
-- Maven
 
-## AI Assisted Development
+AI:
+- Google Gemini API
 
-- ChatGPT
-- GitHub Copilot
+## Screenshots
+
+Login Page
+Dashboard
+Upload Report
+History Page
+
+## Run Project
+
+Backend
+
+```bash
+mvn spring-boot:run
