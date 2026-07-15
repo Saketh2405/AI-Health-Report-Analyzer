@@ -1,15 +1,17 @@
 import { useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 function Upload() {
   const [file, setFile] = useState(null);
   const [analysis, setAnalysis] = useState("");
-  const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
+
+  const navigate = useNavigate();
 
   const uploadFile = async () => {
     if (!file) {
-      alert("Select PDF");
+      alert("Please select a PDF file");
       return;
     }
 
@@ -17,9 +19,6 @@ function Upload() {
     formData.append("file", file);
 
     try {
-      setLoading(true);
-      setSuccess("");
-
       const response = await axios.post(
         "http://localhost:8081/api/report/upload",
         formData,
@@ -32,38 +31,48 @@ function Upload() {
 
       setAnalysis(response.data.analysis);
       setSuccess("Report uploaded successfully!");
-      setFile(null);
     } catch (error) {
       console.log(error);
       alert("Upload Failed");
-    } finally {
-      setLoading(false);
     }
   };
 
   return (
-    <div style={{ padding: "40px", textAlign: "center" }}>
-      <h1>Upload Health Report</h1>
+    <div className="page-container">
+      <div className="glass-card">
+        <button
+          className="btn btn-outline-light mb-4"
+          onClick={() => navigate("/dashboard")}
+        >
+          ← Dashboard
+        </button>
 
-      <input
-        type="file"
-        accept=".pdf"
-        onChange={(e) => setFile(e.target.files[0])}
-      />
+        <h1 className="main-title">Upload Health Report</h1>
 
-      <br />
-      <br />
+        <div className="mb-4">
+          <input
+            className="form-control"
+            type="file"
+            accept=".pdf"
+            onChange={(e) => setFile(e.target.files[0])}
+          />
+        </div>
 
-      <button onClick={uploadFile} disabled={loading}>
-        {loading ? "Analyzing..." : "Upload & Analyze"}
-      </button>
+        <button className="btn btn-primary w-100 mb-4" onClick={uploadFile}>
+          Upload & Analyze
+        </button>
 
-      <br />
-      <br />
+        {success && (
+          <div className="alert alert-success text-center">{success}</div>
+        )}
 
-      {success && <h3 style={{ color: "lightgreen" }}>{success}</h3>}
-
-      <textarea rows="20" cols="100" value={analysis} readOnly />
+        <textarea
+          className="form-control"
+          rows="15"
+          value={analysis}
+          readOnly
+        />
+      </div>
     </div>
   );
 }
